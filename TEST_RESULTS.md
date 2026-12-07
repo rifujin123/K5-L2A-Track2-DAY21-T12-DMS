@@ -196,3 +196,31 @@ review_log statuses, one root cause → several flags, link caveat) and ends wit
 at in CVAT, usual fix) for the rules present. Every rule in `RULES` has help text (unit test). Rendered from
 `demo rehearse --mode offline` and checked in headless Chrome; samples in `examples/demo_offline/report_*.html`.
 Tests: 81 passed, 1 skipped; demo rehearse offline PASS.
+
+## Workspace verification (2026-12-07)
+
+| Check | Result |
+|---|---|
+| `python -m dms_lab preflight --cvat off` | 15 checks, 0 FAIL, 1 WARN: group manifest not present yet. |
+| `python -m pytest -q` | **74 passed, 1 skipped, 10 failed.** All 10 failures are in `tests/test_acquire.py`: fixture roots under `/tmp` are treated by `assert_private_root` as inside a Git work tree, so acquisition stops before the mocked cases run. |
+| `python -m dms_lab demo rehearse --mode offline` | PASS. Offline synthetic fixture only; this is not a live CVAT result. |
+
+The test failure is environment-sensitive: pytest's temporary directory is under `/tmp`, which this run detects as a Git work tree. No code or test changes were made to work around it.
+
+## G01 package and handoff processing (2026-12-07)
+
+| Check | Result |
+|---|---|
+| `python -m dms_lab prepare --manifest data/manifests/clips.csv --out data/prepared --seed 21` | PASS; 3 clips, each 480 frames at CFR 30/1; `manifest_errors=[]`. |
+| `python -m dms_lab preflight --config config/lab.yaml --cvat off` | 24 checks, 0 FAIL, 0 WARN. |
+| Manifest copy | `clips.csv` and `frame_map.csv` copied to `submission/manifest/`; 1,452 rows, no task IDs. |
+| Normalize before (initial run) | 1 `BAD_FRAME_MAP` blocker for the c2 job export; c1 and c2 landmark data mapped. |
+| Normalize before (after receiving `assignments.csv`) | PASS, 0 issues; c2 job maps to `g01-c2`. The assignments file stays local and is not committed. |
+| Check before (after mapping) | 6 flags, all review: one partial-end event, one unknown-without-reason, four landmark visibility reviews. |
+| Normalize after | 0 mapping issues for available c1/c3 exports; c2 and four c2 landmark images are still absent from this after set. |
+| Check after | 1 review flag; partial group export, not a final QC result. |
+| Normalize/check overlap | Normalize 0 mapping issues; check found 23 flags (2 error, 21 review). |
+| `compare --intersect` | 429/480 frames differ on at least one state field; eyes-closed event F1 = 1.0; landmark coordinate errors = 6/150, NME = 0.0088. Agreement only, not accuracy. |
+| Reviewer first pass | Ignored local `qc/review_log.csv`: 37 rows (6 before flags, 23 overlap flags, 8 compare notes); 35 `confirmed`, 1 `false_positive`, 1 `unresolved`. Reviewer field identifies Codex's local visual pass at Quang's request. No messages were sent; the log is not staged. |
+
+The c2 job mapping is resolved locally. C2 after exports and reviewer decisions for the overlap/before flags remain outstanding; do not treat these partial results as Release.
