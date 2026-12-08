@@ -6,7 +6,7 @@
       "exports": [
         "day21-g01-state-g01-c1.zip!annotations.xml"
       ],
-      "task_id": 37,
+      "task_id": "",
       "segments": [
         [
           35,
@@ -22,8 +22,8 @@
   "image_tasks": [
     {
       "source": "day21-g01-landmark-g01-c1.zip!annotations.xml",
-      "task_id": 38,
-      "job_id": null,
+      "task_id": "",
+      "job_id": "",
       "segments": [
         [
           36,
@@ -52,8 +52,8 @@
       "source": "day21-g01-landmark-g01-c1.zip!annotations.xml",
       "sha256": "2579e1aaf7ba265cf2532a2e887faf774efcfde8945eef99e85cf56407808810",
       "kind": "images",
-      "task_id": 38,
-      "job_id": null,
+      "task_id": "",
+      "job_id": "",
       "task_name": "day21-g01-landmark-g01-c1",
       "frames": [
         0,
@@ -64,8 +64,8 @@
       "source": "day21-g01-state-g01-c1.zip!annotations.xml",
       "sha256": "82e38a3de657cc78cad2d5c82cff22067b730c20fe3351c2c6248f7ba9306136",
       "kind": "video",
-      "task_id": 37,
-      "job_id": null,
+      "task_id": "",
+      "job_id": "",
       "task_name": "day21-g01-state-g01-c1",
       "frames": [
         0,

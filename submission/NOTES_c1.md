@@ -3,8 +3,8 @@
 - **Nhóm / gói dữ liệu:** `day21-g01` (`driver_id = drv-g01`)
 - **Phiên bản công cụ:** `CVAT 2.74.1`, `dms_lab 1.1.0`, `guideline dms-lab-v1.1`
 - **Tệp xuất từ CVAT (annotations-only, đã làm sạch `owner/username` và `owner/email` trong `annotations.xml`):**
-  - `submission/exports/before/day21-g01-state-g01-c1.zip` (CVAT for video 1.1, task 37 / job 35, 480 frames)
-  - `submission/exports/before/day21-g01-landmark-g01-c1.zip` (CVAT for images 1.1, task 38 / job 36, 4 ảnh)
+  - `submission/exports/before/day21-g01-state-g01-c1.zip` (CVAT for video 1.1, 480 frames)
+  - `submission/exports/before/day21-g01-landmark-g01-c1.zip` (CVAT for images 1.1, 4 ảnh)
   - `submission/exports/after/` chứa cùng 2 ZIP sạch đã kiểm chứng (0 blocker, 0 error; sẵn sàng cho Data Engineer gộp hoặc cập nhật lại nếu Reviewer yêu cầu chỉnh sửa sau khi gộp toàn nhóm).
 - **Kết quả tự kiểm (`submission/qc/c1_self_check/`):**
   - `normalize`: `states=480`, `events=3` (2 `confirmed`, 1 `pending`), `unknown=2`, `landmarks=200`, `faces=4`, `issues=0`.
