@@ -1,0 +1,55 @@
+layer,item_id,clip_id,sample_id,result,issue_id,evidence,reviewer,reviewed_at,version
+A,A1,g01-c1,0-479,pass,,All 480 state frames normalized; enum and coverage checks passed.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A2,g01-c1,18-33; 37; 140-147; 278-293; 468-479,pass,,Visual sample covers open/closed/asymmetric eyes and clip-end partial event.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A3,g01-c1,0-479,n/a,,No glasses or mask in the checked c1 video sample.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A4,g01-c1,manifest:g01-c1,pass,,Manifest records synthetic_rgb; no IR claim.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A5,g01-c1,140-147; 468-479,pass,EVENT_DURATION-af1e991e14,Unknown eye reason=asymmetric; end event correctly partial/pending.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A6,g01-c1,g01-c1_f00024.png; g01-c1_f00143.png; g01-c1_f00292.png,pass,,Three anchors; 50 IDs and 7 clusters per image.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A7,g01-c1,same 3 anchors,pass,,Overlay review: point groups follow visible facial features; bounds checks passed.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A8,g01-c1,manifest:g01-c1,pass,,One driver; CC0-synthetic permission reference recorded.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+B,B1,g01-c1,events:18-33;278-293;468-479,pass,,All event ranges stay within frames 0-479.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+B,B2,g01-c1,events:18-33;278-293;468-479,pass,EVENT_DURATION-af1e991e14,"Two 16-frame closures confirmed; 12-frame clip-end event remains pending, not positive.",Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+B,B3,g01-c1,17-34;277-294;467-479,pass,,Event boundaries and partial end reviewed.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+B,B4,g01-c1,18-33;278-293;331-359;468-479,pass,,Reviewed eye-closure and yawn-shaped windows; no extra positive event retained.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+B,B5,g01-c1,all 480 state frames,pass,,Normalized export has one driver and no export conflict.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+B,B6,g01-c1,140-147;468-479,pass,EVENT_DURATION-af1e991e14,Asymmetric unknown and partial event have matching reasons/review states.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+B,B7,g01-c1,events.csv; dms-lab-v1.1,pass,,Three events match normalized export and guideline version.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A6,g01-c1r,g01-c1r_lapa_3955689260_0.jpg,pass,,50 IDs across 7 clusters; 46 visible and 4 pose-occluded.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A7,g01-c1r,same anchor; overlay reviewed,pass,,Facial points follow the visible face; all visible points are within image bounds.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A8,g01-c1r,manifest:g01-c1r,pass,,LaPa non-commercial teaching license is recorded; one driver.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A1,g01-c2,0-479,pass,,All 480 state frames normalized; enum and coverage checks passed.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A2,g01-c2,55-79;80;118-125;331-340,pass,,"Reviewed forward gaze interval, occluded eyes, half-open and closed-eye thresholds.",Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A3,g01-c2,0-479,n/a,,No glasses or mask in the checked c2 video; sunglasses are assessed on c2r.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A4,g01-c2,manifest:g01-c2,pass,,Manifest records simulated_gray; it is not described as NIR.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A5,g01-c2,55-79;118-125,pass,UNKNOWN_NO_REASON-8af8699e41; AFTER_COMPARE-g01-c2-gaze-55-79,Gaze 55-79 is road with no review flag; 118-125 unknown states have occlusion reason.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A6,g01-c2,g01-c2_f00057.png; g01-c2_f00179.png; g01-c2_f00274.png,pass,,Three anchors; 50 IDs and 7 clusters per image.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A7,g01-c2,same 3 anchors,pass,,Overlay review and bounds checks passed.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A8,g01-c2,manifest:g01-c2,pass,,One driver; CC0-synthetic permission reference recorded.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+B,B1,g01-c2,events.csv:g01-c2,n/a,,No event object is present for c2.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+B,B2,g01-c2,events.csv:g01-c2,n/a,,No event duration to assess.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+B,B3,g01-c2,events.csv:g01-c2,n/a,,No event boundary to assess.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+B,B4,g01-c2,55-79;118-125;162-180;211-228;269-295;331-340;376-399,pass,,Reviewed key distraction/occlusion intervals; no missing event was identified in the sample.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+B,B5,g01-c2,all 480 state frames,pass,,Normalized export has one driver and no export conflict.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+B,B6,g01-c2,55-79;118-125,pass,,Gaze set to road; remaining unknown eye states use occlusion reason.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+B,B7,g01-c2,events.csv; dms-lab-v1.1,pass,,No c2 events; export normalizes consistently under the stated version.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A6,g01-c2r,g01-c2r_lapa_9241149237_0.jpg,pass,VISIBILITY_MIN-b4e10728cc; VISIBILITY_MIN-0fcbe79f1a,Brows outside+sunglasses; estimable eye points remain occluded; reviewer accepted the two visibility flags as false positives.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A7,g01-c2r,same anchor; overlay reviewed,pass,VISIBILITY_MIN-b4e10728cc; VISIBILITY_MIN-0fcbe79f1a,Landmark clusters follow the face; eye occlusion is supported by Quang visual review.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A8,g01-c2r,manifest:g01-c2r,pass,,LaPa non-commercial teaching license is recorded; one driver.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A1,g01-c3,0-479,pass,,All 480 state frames normalized; enum and coverage checks passed.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A2,g01-c3,15-29;127-135;164-177;217-246,pass,,"Reviewed unknown, blur and occlusion intervals.",Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A3,g01-c3,70-99;349-381,pass,,Mask-covered mouth is labeled occluded; no mouth shape is guessed.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A4,g01-c3,manifest:g01-c3,pass,,Manifest records synthetic_rgb; no IR claim.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A5,g01-c3,15-29;127-135;164-177;217-246,pass,,"Unknown/occluded intervals carry matching ambiguity, blur or occlusion reasons.",Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A6,g01-c3,g01-c3_f00095.png; g01-c3_f00170.png; g01-c3_f00217.png,pass,,Three anchors; 50 IDs and 7 clusters per image.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A7,g01-c3,same 3 anchors,pass,,Overlay review and bounds checks passed.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A8,g01-c3,manifest:g01-c3,pass,,One driver; CC0-synthetic permission reference recorded.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+B,B1,g01-c3,282-311,pass,,Yawn event is within clip bounds.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+B,B2,g01-c3,282-311,pass,,Yawn is exactly 30 frames at 30 fps.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+B,B3,g01-c3,281-312,pass,,Start/end boundary reviewed around the 30-frame event.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+B,B4,g01-c3,70-99;282-311;349-381,pass,,Reviewed masked and yawn intervals; no extra positive event retained.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+B,B5,g01-c3,all 480 state frames,pass,,Normalized export has one driver and no export conflict.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+B,B6,g01-c3,70-99;127-135;349-381,pass,,Mouth occlusion and blur states use matching reasons.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+B,B7,g01-c3,events.csv; dms-lab-v1.1,pass,,One confirmed event matches normalized export and guideline version.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A6,g01-c3r,g01-c3r_lapa_3499930831_0.jpg,pass,,50 IDs across 7 clusters; visibility labels present.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A7,g01-c3r,same anchor; overlay reviewed,pass,,Facial points follow visible features; all visible points are within image bounds.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1
+A,A8,g01-c3r,manifest:g01-c3r,pass,,LaPa non-commercial teaching license is recorded; one driver.,Quang (reviewer; Codex-assisted under Quang instruction),2026-12-08,dms-lab-v1.1

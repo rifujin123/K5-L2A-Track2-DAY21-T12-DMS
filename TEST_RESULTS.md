@@ -207,7 +207,7 @@ Tests: 81 passed, 1 skipped; demo rehearse offline PASS.
 
 The test failure is environment-sensitive: pytest's temporary directory is under `/tmp`, which this run detects as a Git work tree. No code or test changes were made to work around it.
 
-## G01 package and handoff processing (2026-12-07)
+## G01 package and handoff processing (snapshot 2026-12-07)
 
 | Check | Result |
 |---|---|
@@ -223,4 +223,24 @@ The test failure is environment-sensitive: pytest's temporary directory is under
 | `compare --intersect` | 429/480 frames differ on at least one state field; eyes-closed event F1 = 1.0; landmark coordinate errors = 6/150, NME = 0.0088. Agreement only, not accuracy. |
 | Reviewer first pass | Ignored local `qc/review_log.csv`: 37 rows (6 before flags, 23 overlap flags, 8 compare notes); 35 `confirmed`, 1 `false_positive`, 1 `unresolved`. Reviewer field identifies Codex's local visual pass at Quang's request. No messages were sent; the log is not staged. |
 
-The c2 job mapping is resolved locally. C2 after exports and reviewer decisions for the overlap/before flags remain outstanding; do not treat these partial results as Release.
+At this snapshot, the c2 job mapping was resolved locally, while c2 after exports and final QC remained outstanding. Current results are recorded below.
+
+## Current verification and review (2026-12-08)
+
+| Check | Result |
+|---|---|
+| `python -m dms_lab preflight --cvat off` | PASS; 24 checks, 0 FAIL, 0 WARN. A `RequestsDependencyWarning` about installed `urllib3`/`charset_normalizer` versions was printed. |
+| `python -m pytest -q` | **74 passed, 1 skipped, 10 failed.** All 10 failures remain in `tests/test_acquire.py`: pytest creates fixtures under `/tmp`, and `assert_private_root` treats `/tmp` as a Git work tree. |
+| `python -m dms_lab demo rehearse --mode offline` | PASS; synthetic offline fixture only, not a live CVAT round trip. `demo/REHEARSAL_LOG.md` was appended by the command. |
+| Normalize complete after set | PASS; 1,440 state frames, 4 events, 12 faces, 600 landmark points, 0 normalization issues. Final local output: `work/after_final/`. |
+| Check complete after set | 0 blockers, 0 errors, 3 review flags: 1 `EVENT_DURATION` at c1 clip end and 2 `VISIBILITY_MIN` flags for the c2r eye clusters. These are review cues, not confirmed errors. |
+| Before / overlap checks | Before: 6 review flags. Overlap c1-r2: 23 flags (2 error, 21 review). |
+| Before-to-after comparison | 3 events matched (F1 1.0; 1 pending event excluded), 40/1,440 state frames differ, and 26/600 landmark points differ (NME 0.0009295). The 25 c2 gaze frames changed to `road` after reviewer adjudication. These are change/agreement metrics, not accuracy. |
+| Reviewer log | 38 local rows: 31 `confirmed`, 4 `fixed`, 3 `false_positive`, 0 `unresolved`. The sanitized copy at `submission/qc/review_log.csv` omits CVAT job IDs, URLs, and annotation version hashes; the detailed original remains ignored under `qc/`. |
+| Submission export sanitation | All 14 ZIPs in `submission/exports/` omit numeric CVAT task/job IDs and localhost URLs from XML metadata; original handoff/raw exports were left untouched. Before/after/overlap sanitized ZIPs normalize with no mapping issues. Re-normalizing the final submission after ZIPs yields the same 3 review flags and no blocker/error. |
+| Submission QC copies | `submission/qc/before/`, `submission/qc/after/`, `submission/normalized/`, `submission/qc/review_log.csv`, `qc_form.csv` and `qc_summary.json` are prepared. `frame_map.csv` has 1,452 rows and no task IDs. |
+| Submission docs | `submission/README.md` and `submission/report.md` are complete. README commands were run using the submitted manifest and sanitized ZIPs; counts matched. CVAT versions for the c2 and overlap exports were not recorded and are stated that way. |
+| QC sample and decision | Form has 54 rows (49 pass, 5 n/a). Sample: 71 state frames, all 600 landmark points in 12 anchors, and all 4 events. Before: 25/71 state errors, 10/600 landmark errors, 0/4 event errors → Rework (batch). After: 0 errors in all layers → Release on the checked sample only. |
+| Adjudication | c2 gaze 55–79 is `road`; c1-r2 mouth 71–109 adjudicated to `talk` under the visual-only convention documented in `submission/report.md`. No unresolved reviewer items remain. |
+
+The QC decision applies to the deliberately flag-focused sample and is not an accuracy claim for unsampled data. Offline rehearsal remains a synthetic pipeline check, not a live CVAT result.
